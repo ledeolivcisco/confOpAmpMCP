@@ -1,0 +1,18 @@
+>> List all
+curl http://127.0.0.1:4320/api/agents
+
+
+>> only ids
+pegar os ids
+curl -s http://127.0.0.1:4320/api/agents | python3 -c "import json,sys; [print(a['instance_uid']) for a in json.load(sys.stdin)]"
+
+
+>> Collector
+INSTANCE_UID=019f6b3608a6707d9f34b47982a27ee5
+curl -s "http://127.0.0.1:4320/api/agents/${INSTANCE_UID}?decode=true" \
+  | jq -r '.effective_config[""].body'
+
+>> Agent
+INSTANCE_UID=019f6b363e1d7dee88767c234855068f
+curl -s "http://127.0.0.1:4320/api/agents/${INSTANCE_UID}?decode=true" \
+  | jq -r '.effective_config["environment"].body'

@@ -1,0 +1,9 @@
+# Pinned runtime dependencies (generated from dev venv for reproducible installs).
+# Install with: pip install -r requirements.txt
+# MCP extras: pip install -r requirements-mcp.txt
+aiosqlite==0.22.1
+fastapi==0.139.0
+protobuf==7.35.1
+python-multipart==0.0.32
+PyYAML==6.0.3
+uvicorn[standard]==0.51.0

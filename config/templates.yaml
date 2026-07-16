@@ -1,0 +1,46 @@
+# Default remote-config templates offered to connecting agents.
+#
+# `default` applies to any agent that doesn't match a more specific group and has
+# no per-instance override set via the admin API (PUT /api/agents/{instance_uid}/config).
+#
+# `groups` are matched in order against the agent's *identifying* attributes
+# (AgentDescription.identifying_attributes); the first group whose `match` keys all
+# equal the agent's reported values wins.
+default:
+  files:
+    "config.yaml":
+      content_type: "text/yaml"
+      body: |
+        # Example OpenTelemetry Collector config offered by default.
+        receivers:
+          otlp:
+            protocols:
+              grpc: {}
+        exporters:
+          debug: {}
+        service:
+          pipelines:
+            traces:
+              receivers: [otlp]
+              exporters: [debug]
+
+groups:
+  - match:
+      service.name: "example-gateway-collector"
+    files:
+      "config.yaml":
+        content_type: "text/yaml"
+        body: |
+          receivers:
+            otlp:
+              protocols:
+                grpc: {}
+                http: {}
+          exporters:
+            debug:
+              verbosity: detailed
+          service:
+            pipelines:
+              traces:
+                receivers: [otlp]
+                exporters: [debug]
