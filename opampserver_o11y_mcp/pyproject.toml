@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opampserver-o11y-mcp"
+version = "0.1.0"
+description = "MCP server exposing the Splunk Observability Cloud Client Inventory API (OpenTelemetry Fleet Management) as tools for LLMs."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    # httpx is a direct runtime import in client.py, so it is pinned here
+    # rather than relied on transitively via mcp.
+    "httpx>=0.27",
+    "mcp>=1.26,<2",
+    # Used by main.py to load .env. Present transitively via pydantic-settings,
+    # but pinned here because it is a direct import.
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+]
+
+[project.scripts]
+opampserver-o11y-mcp = "opampserver_o11y_mcp.main:main"
+
+[tool.setuptools.packages.find]
+include = ["opampserver_o11y_mcp*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
